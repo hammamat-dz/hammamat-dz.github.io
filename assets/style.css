@@ -141,3 +141,13 @@ footer.site a{color:#eaf6f8}
   th,td{padding:8px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* table of contents + responsive tables (SEO rewrite) */
+.toc{background:#fbfdfd;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:18px 0}
+.toc b{color:var(--deep2);display:block;margin-bottom:6px}
+.toc ul{margin:0;padding-inline-start:20px;columns:2;column-gap:28px}
+.toc li{margin-bottom:4px;break-inside:avoid}
+.table-wrap{overflow-x:auto;margin:14px 0;-webkit-overflow-scrolling:touch}
+.table-wrap table{margin:0;min-width:560px}
+article.page [id]{scroll-margin-top:18px}
+@media (max-width:760px){.toc ul{columns:1}}
