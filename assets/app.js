@@ -149,3 +149,26 @@ if(contactBtn){
   });
 }
 })();
+
+/* scroll reveal animations */
+(function(){
+  "use strict";
+  var els=document.querySelectorAll(".card,article.page,.panel,section.block,.fact,.related a,.rank-list li,.check-list li,.faq details,.toc,.note,.table-wrap");
+  if(!els.length)return;
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  if(!("IntersectionObserver" in window))return;
+  els.forEach(function(el,i){
+    el.classList.add("reveal");
+    el.style.transitionDelay=((i%4)*60)+"ms";
+  });
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        en.target.classList.add("in");
+        en.target.style.transitionDelay="0ms";
+        io.unobserve(en.target);
+      }
+    });
+  },{threshold:.08,rootMargin:"0px 0px -40px 0px"});
+  els.forEach(function(el){io.observe(el);});
+})();

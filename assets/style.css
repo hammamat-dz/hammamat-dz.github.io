@@ -151,3 +151,42 @@ footer.site a{color:#eaf6f8}
 .table-wrap table{margin:0;min-width:560px}
 article.page [id]{scroll-margin-top:18px}
 @media (max-width:760px){.toc ul{columns:1}}
+
+/* design effects: hover, scroll reveal, soft shadows, glass header */
+:root{--radius:18px;--shadow:0 6px 24px rgba(8,58,69,.09)}
+header.site{position:sticky;top:0;z-index:50;
+  background:linear-gradient(135deg,rgba(8,58,69,.82),rgba(11,79,92,.78) 55%,rgba(14,124,140,.74));
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:1px solid rgba(255,255,255,.18);box-shadow:0 8px 28px rgba(8,58,69,.18)}
+nav.main a,.burger,.chip,.btn,.card,.related a,.faq details,.rank-list li,.check-list li,.fact,.stat{
+  transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease,border-color .25s ease,color .25s ease}
+nav.main a:hover{transform:translateY(-1px)}
+.burger:hover{background:rgba(255,255,255,.28);transform:translateY(-1px)}
+.chip:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(8,58,69,.12)}
+.chip:active{transform:translateY(0)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(8,58,69,.20)}
+.btn:active{transform:translateY(0);box-shadow:none}
+.card{border-radius:var(--radius)}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(8,58,69,.16);border-color:#bcd9de}
+.related a{border-radius:14px;box-shadow:0 3px 12px rgba(8,58,69,.05)}
+.related a:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(8,58,69,.12)}
+.faq details{border-radius:14px}
+.faq details:hover{border-color:#bcd9de;box-shadow:0 6px 16px rgba(8,58,69,.07)}
+.rank-list li,.check-list li{border-radius:14px;box-shadow:0 3px 12px rgba(8,58,69,.05)}
+.rank-list li:hover,.check-list li:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(8,58,69,.10)}
+.fact{border-radius:14px}
+.fact:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(8,58,69,.10)}
+.stat{border-radius:16px;background:rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.stat:hover{transform:translateY(-3px);background:rgba(255,255,255,.18)}
+article.page,.panel,.searchbar{border-radius:20px}
+.table-wrap{border-radius:14px;box-shadow:0 4px 16px rgba(8,58,69,.06)}
+.toc{border-radius:14px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.card.reveal{transition:opacity .6s ease,transform .6s ease,box-shadow .25s ease,border-color .25s ease}
+.card.reveal.in:hover{transform:translateY(-5px)}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1!important;transform:none!important}
+  header.site{position:static}
+}
